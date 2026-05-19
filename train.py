@@ -802,7 +802,7 @@ WINDOW_PATTERN = "L"      # full attention only (4GB: SSSL banded ineff. at shor
 
 # Optimization
 TOTAL_BATCH_SIZE = 2 ** 14  # ~16K tokens/step (4GB: 2**19 -> 2**14)
-EMBEDDING_LR = 0.6
+EMBEDDING_LR = 0.8
 UNEMBEDDING_LR = 0.008
 MATRIX_LR = 0.06
 SCALAR_LR = 0.5
