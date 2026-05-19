@@ -400,15 +400,21 @@ class CausalSelfAttention(nn.Module):
         q = q.transpose(1, 2)  # (B, H, T, D)
         k = k.transpose(1, 2)  # (B, KVH, T, D)
         v = v.transpose(1, 2)  # (B, KVH, T, D)
-        attn_mask = self._get_sdpa_mask(T, window_size, q.device)
-        y = F.scaled_dot_product_attention(
-            q,
-            k,
-            v,
-            attn_mask=attn_mask,
-            is_causal=False,
-            enable_gqa=self.n_kv_head < self.n_head,
-        )
+        window = window_size[0] if isinstance(window_size, tuple) else window_size
+        if window is None or window < 0 or window >= T:
+            y = F.scaled_dot_product_attention(
+                q, k, v,
+                is_causal=True,
+                enable_gqa=self.n_kv_head < self.n_head,
+            )
+        else:
+            attn_mask = self._get_sdpa_mask(T, window_size, q.device)
+            y = F.scaled_dot_product_attention(
+                q, k, v,
+                attn_mask=attn_mask,
+                is_causal=False,
+                enable_gqa=self.n_kv_head < self.n_head,
+            )
         y = y.transpose(1, 2)
 
         y = y.contiguous().view(B, T, -1)
