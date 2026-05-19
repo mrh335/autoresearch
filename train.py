@@ -814,7 +814,7 @@ FINAL_LR_FRAC = 0.0
 
 # Model size + memory defaults
 DEPTH = 4                 # transformer layers (4GB: 8 -> 4, model_dim 256, 2 heads)
-DEVICE_BATCH_SIZE = 4     # per-step micro-batch (autotune probes 16/8/4 from here)
+DEVICE_BATCH_SIZE = 16    # per-step micro-batch (autotune probes 16/8/4 from here)
 EVAL_BATCH_SIZE = 4
 
 
