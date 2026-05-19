@@ -798,10 +798,10 @@ class MuonAdamW(torch.optim.Optimizer):
 # Model architecture
 ASPECT_RATIO = 64         # model_dim = depth * ASPECT_RATIO
 HEAD_DIM = 128            # target head dimension for attention
-WINDOW_PATTERN = "SSSL"   # sliding window pattern: L=full, S=half context
+WINDOW_PATTERN = "L"      # full attention only (4GB: SSSL banded ineff. at short T)
 
 # Optimization
-TOTAL_BATCH_SIZE = 2 ** 19
+TOTAL_BATCH_SIZE = 2 ** 14  # ~16K tokens/step (4GB: 2**19 -> 2**14)
 EMBEDDING_LR = 0.6
 UNEMBEDDING_LR = 0.004
 MATRIX_LR = 0.04
@@ -813,9 +813,9 @@ WARMDOWN_RATIO = 0.5
 FINAL_LR_FRAC = 0.0
 
 # Model size + memory defaults
-DEPTH = 8
-DEVICE_BATCH_SIZE = 16
-EVAL_BATCH_SIZE = 8
+DEPTH = 4                 # transformer layers (4GB: 8 -> 4, model_dim 256, 2 heads)
+DEVICE_BATCH_SIZE = 4     # per-step micro-batch (autotune probes 16/8/4 from here)
+EVAL_BATCH_SIZE = 4
 
 
 def build_model_config(depth, vocab_size, runtime, use_activation_checkpointing=None):
