@@ -814,7 +814,7 @@ WEIGHT_DECAY = 0.0
 ADAM_BETAS = (0.9, 0.95)
 WARMUP_RATIO = 0.0
 WARMDOWN_RATIO = 0.55
-FINAL_LR_FRAC = 0.0
+FINAL_LR_FRAC = 0.05
 
 # Model size + memory defaults
 DEPTH = 4                 # transformer layers (4GB: 8 -> 4, model_dim 256, 2 heads)
