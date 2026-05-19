@@ -179,8 +179,8 @@ def _resolve_gpu_profile(gpu_name, capability, gpu_vram_gb, is_windows):
         is_supported_consumer=False,
         is_compatibility_only=True,
         train_batch_candidates=(DEVICE_BATCH_SIZE, 16, 8, 4),
-        checkpoint_modes=(default_checkpointing,),
-        default_checkpointing=default_checkpointing,
+        checkpoint_modes=(False,),
+        default_checkpointing=False,
     )
 
 
